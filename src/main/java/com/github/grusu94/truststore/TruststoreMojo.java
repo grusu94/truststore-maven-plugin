@@ -35,11 +35,6 @@ public class TruststoreMojo extends AbstractMojo {
     @Override
     public void execute() throws MojoExecutionException {
         try {
-            final Path pluginCertDir =
-                    Paths.get(project.getBuild().getDirectory())
-                            .resolve("certs");
-            Files.createDirectories(pluginCertDir);
-
             final Path certDir = project.getBasedir().toPath().resolve("src/main/resources/certs");
             final Path output = Paths.get(project.getBuild().getDirectory()).resolve("truststore");
             Files.createDirectories(output);
